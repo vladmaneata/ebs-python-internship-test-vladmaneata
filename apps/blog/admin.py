@@ -1,6 +1,12 @@
 from django.contrib import admin
 
-from apps.blog.models import Blog, Category
+from apps.blog.models import Blog, Category, Comments
 
-admin.site.register(Blog)
+
+class BlogAdmin(admin.ModelAdmin):
+    list_display = ("title", "enabled")
+
+
+admin.site.register(Blog, BlogAdmin)
 admin.site.register(Category)
+admin.site.register(Comments)
